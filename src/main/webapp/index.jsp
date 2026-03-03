@@ -77,11 +77,13 @@
 <form action="${pageContext.request.contextPath}/home" method="post">
     <fieldset>
         <legend>Student Information</legend>
-        <label>Student Name:</label>
-        <input type="text" name="studentName" required/>
+        <label>Student Name:
+            <input type="text" name="studentName" required/>
+        </label>
 
-        <label>Mark:</label>
-        <input type="number" name="mark" required/>
+        <label>Mark:
+            <input type="number" name="mark" required/>
+        </label>
 
         <input type="submit" value="Submit">
     </fieldset>

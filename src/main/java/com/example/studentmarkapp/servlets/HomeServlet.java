@@ -1,9 +1,7 @@
 package com.example.studentmarkapp.servlets;
 
-import com.example.studentmarkapp.entity.Student;
 import com.example.studentmarkapp.exceptions.StudentMarkException;
-import com.example.studentmarkapp.repository.StudentRepository;
-import jakarta.inject.Inject;
+import com.example.studentmarkapp.exceptions.StudentNameException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -11,7 +9,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -19,9 +16,6 @@ import java.util.logging.Logger;
 public class HomeServlet extends HttpServlet {
 
     private static final Logger LOGGER = Logger.getLogger(HomeServlet.class.getName());
-
-    @Inject
-    private StudentRepository studentRepository;
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -40,7 +34,7 @@ public class HomeServlet extends HttpServlet {
 
         try {
             if (studentName == null || studentName.trim().isEmpty()) {
-                throw new NullPointerException("Student Name cannot be empty");
+                throw new StudentNameException("Student Name cannot be empty");
             }
 
             int mark = Integer.parseInt(markParam);
@@ -60,14 +54,6 @@ public class HomeServlet extends HttpServlet {
                 color = "green";
             }
 
-            Student student = new Student();
-            student.setName(studentName.trim());
-            student.setMark(mark);
-            student.setCreated_date(LocalDateTime.now());
-            student.setGrade(result);
-
-            studentRepository.addStudent(student);
-
             LOGGER.info(() -> String.format(
                     "Student processed: name=%s, mark=%d, grade=%s",
                     studentName, mark, result));
@@ -82,7 +68,7 @@ public class HomeServlet extends HttpServlet {
             logAndForward(request, response,
                     "Invalid number format for mark: " + markParam, e);
 
-        } catch (StudentMarkException | NullPointerException e) {
+        } catch (StudentMarkException | StudentNameException e) {
             logAndForward(request, response, e.getMessage(), e);
         }
     }
