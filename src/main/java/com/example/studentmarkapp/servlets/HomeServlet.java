@@ -2,7 +2,6 @@ package com.example.studentmarkapp.servlets;
 
 import com.example.studentmarkapp.entity.Student;
 import com.example.studentmarkapp.exceptions.StudentMarkException;
-import com.example.studentmarkapp.exceptions.StudentNameException;
 import com.example.studentmarkapp.repository.StudentRepository;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
@@ -22,7 +21,7 @@ public class HomeServlet extends HttpServlet {
     private static final Logger LOGGER = Logger.getLogger(HomeServlet.class.getName());
 
     @Inject
-    private StudentRepository studentRepository;  // CDI injection
+    private StudentRepository studentRepository;
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -41,7 +40,7 @@ public class HomeServlet extends HttpServlet {
 
         try {
             if (studentName == null || studentName.trim().isEmpty()) {
-                throw new StudentNameException("Student name cannot be empty.");
+                throw new NullPointerException("Student Name cannot be empty");
             }
 
             int mark = Integer.parseInt(markParam);
@@ -83,7 +82,7 @@ public class HomeServlet extends HttpServlet {
             logAndForward(request, response,
                     "Invalid number format for mark: " + markParam, e);
 
-        } catch (StudentMarkException | StudentNameException e) {
+        } catch (StudentMarkException | NullPointerException e) {
             logAndForward(request, response, e.getMessage(), e);
         }
     }

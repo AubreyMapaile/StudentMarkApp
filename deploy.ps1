@@ -4,7 +4,7 @@
 
 # Configuration
 $projectPath   = "C:\Users\aubre\IdeaProjects\Jakarta-Projects\StudentMarkApp"
-$glassfishHome = "C:\glassfish\glassfish8\glassfish"
+$glassfishHome = "C:\glassfish8\glassfish"
 $domainName    = "domain1"
 $appName       = "StudentMarkApp"
 $warFile       = "$projectPath\target\StudentMarkApp.war"
